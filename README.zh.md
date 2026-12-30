@@ -2,7 +2,7 @@
 
 [English](https://github.com/atpuxiner/fastapi-scaff/blob/main/README.md) | [简体中文](https://github.com/atpuxiner/fastapi-scaff/blob/main/README.zh.md)
 
-一个 FastAPI 脚手架工具：创建开箱即用的项目、添加接口，并集成模板。
+FastAPI 脚手架工具 —— 一键生成项目、API 接口或模板，简化开发。
 
 ## 这是什么？
 

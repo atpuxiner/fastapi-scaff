@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 # project
 [project]
 name = "fastapi-scaff"
-description = "A FastAPI scaffolding tool: create a ready-to-use project, add APIs, and integrate templates."
+description = "FastAPI scaffolding tool — generate project, API endpoints or template instantly to simplify development."
 authors = [{ name = "axiner", email = "atpuxiner@163.com" }]
 keywords = [
     "fastapi",

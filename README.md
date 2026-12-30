@@ -2,7 +2,7 @@
 
 [English](https://github.com/atpuxiner/fastapi-scaff/blob/main/README.md) | [简体中文](https://github.com/atpuxiner/fastapi-scaff/blob/main/README.zh.md)
 
-A FastAPI scaffolding tool: create a ready-to-use project, add APIs, and integrate templates.
+FastAPI scaffolding tool — generate project, API endpoints or template instantly to simplify development.
 
 ## What is this?
 
