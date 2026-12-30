@@ -211,7 +211,10 @@ class CMD:
         )
 
     def _new_handler(self, k: str, v: str):
-        if k.startswith(
+        if k == "config/gunicorn.conf.py":
+            v = v.replace("fastapi-scaff", self.args.name)
+            return k, v
+        elif k.startswith(
             (
                 "docker-swarm.",
                 "nomad-",

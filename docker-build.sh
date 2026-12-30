@@ -24,7 +24,8 @@ fi
 
 # ================ Build Image ==================
 echo "=> Building image: $IMAGE_NAME:$IMAGE_TAG using Dockerfile: $DOCKERFILE_PATH"
-echo "=> Commit: $GIT_COMMIT   Build time: $BUILD_TIME"
+echo "=> Commit: $GIT_COMMIT"
+echo "=> Build time: $BUILD_TIME"
 
 docker build -f "$DOCKERFILE_PATH" \
   --build-arg GIT_COMMIT="$GIT_COMMIT" \

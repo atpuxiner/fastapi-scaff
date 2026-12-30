@@ -5,9 +5,16 @@ build-backend = "setuptools.build_meta"
 # project
 [project]
 name = "fastapi-scaff"
-description = "This is a fastapi scaff."
+description = "A FastAPI scaffolding tool: create a ready-to-use project, add APIs, and integrate templates."
 authors = [{ name = "axiner", email = "atpuxiner@163.com" }]
-urls = { Homepage = "https://github.com/atpuxiner/fastapi-scaff" }
+keywords = [
+    "fastapi",
+    "fastapi-scaff",
+    "scaffold",
+    "scaffolding",
+    "project-generator",
+    "fastapi-template",
+]
 classifiers = [
     "Programming Language :: Python :: 3.11",
     "Operating System :: OS Independent",
@@ -18,6 +25,11 @@ readme = "README.md"
 dynamic = [
     "version",
 ]
+
+[project.urls]
+Homepage = "https://github.com/atpuxiner/fastapi-scaff"
+Source = "https://github.com/atpuxiner/fastapi-scaff"
+Issues = "https://github.com/atpuxiner/fastapi-scaff/issues"
 
 [project.scripts]
 fastapi-scaff = "fastapi_scaff.__main__:main"

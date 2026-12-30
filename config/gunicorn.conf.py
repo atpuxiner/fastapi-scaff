@@ -44,8 +44,8 @@ secure_scheme_headers = {"X-Forwarded-Proto": "https"}  # 识别 HTTPS
 # ========================
 # 进程与资源
 # ========================
-proc_name = "fastapi-app"  # ps/top 中显示的进程名
-# pidfile = "/var/run/fastapi.pid"  # 容器中通常不需要，可注释
+proc_name = "fastapi-scaff"  # ps/top 中显示的进程名
+# pidfile = "/var/run/fastapi-scaff.pid"  # 容器中通常不需要，可注释
 user = None  # 容器中通常以非 root 启动，由 Dockerfile 控制
 group = None
 tmp_upload_dir = None
