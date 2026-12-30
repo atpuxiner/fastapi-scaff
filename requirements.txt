@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # Python>=3.11
-fastapi-scaff==0.12.7
+fastapi-scaff==0.12.8
 fastapi==0.165.0
 uvicorn[standard]==0.54.0
 toollib==2.2.8

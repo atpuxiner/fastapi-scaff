@@ -1,6 +1,12 @@
 FROM python:3.12-bullseye
 
-ENV PYTHONUNBUFFERED=1 \
+# 构建信息由 docker-build.sh 通过 --build-arg 注入，再用 ENV 固化进镜像
+ARG GIT_COMMIT=unknown
+ARG BUILD_TIME=unknown
+
+ENV GIT_COMMIT=${GIT_COMMIT} \
+    BUILD_TIME=${BUILD_TIME} \
+    PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app \
     TZ=Asia/Shanghai \
     APP_ENV=prod

@@ -2,11 +2,15 @@
 
 # =================== Configuration Variables ===================
 IMAGE_NAME="fastapi-scaff"
-IMAGE_DEFAULT_TAG="v0.1.0"
+IMAGE_DEFAULT_TAG="$(date +'%y.%m%d').$(git rev-parse --short=7 HEAD 2>/dev/null || echo unknown)"
 
 # Dockerfile and build context
 DOCKERFILE_PATH="./Dockerfile"
 DOCKERFILE_CONTEXT="./"
+
+# 构建信息：注入镜像 ENV，运行时 env | grep GIT_COMMIT 或 os.getenv("GIT_COMMIT") 即可定位代码版本
+GIT_COMMIT="$(git rev-parse HEAD 2>/dev/null || echo unknown)"
+BUILD_TIME="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 
 # ================ User Input for Tag ==================
 echo "Current image name: $IMAGE_NAME"
@@ -20,8 +24,12 @@ fi
 
 # ================ Build Image ==================
 echo "=> Building image: $IMAGE_NAME:$IMAGE_TAG using Dockerfile: $DOCKERFILE_PATH"
+echo "=> Commit: $GIT_COMMIT   Build time: $BUILD_TIME"
 
-docker build -f "$DOCKERFILE_PATH" -t "$IMAGE_NAME:$IMAGE_TAG" "$DOCKERFILE_CONTEXT"
+docker build -f "$DOCKERFILE_PATH" \
+  --build-arg GIT_COMMIT="$GIT_COMMIT" \
+  --build-arg BUILD_TIME="$BUILD_TIME" \
+  -t "$IMAGE_NAME:$IMAGE_TAG" "$DOCKERFILE_CONTEXT"
 
 if [ $? -ne 0 ]; then
     echo "Docker build failed!"
