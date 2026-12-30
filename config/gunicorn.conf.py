@@ -20,8 +20,8 @@ worker_connections = int(os.getenv("WORKER_CONNECTIONS", "1000"))  # async worke
 timeout = 60  # 请求处理超时（秒），超过则 kill worker
 keepalive = 5  # Keep-Alive 超时（秒）
 graceful_timeout = 30  # SIGTERM 后等待时间（秒）
-max_requests = 1000  # 每个 worker 处理 N 个请求后重启（防内存泄漏）
-max_requests_jitter = 50  # 随机抖动（0~50），避免所有 worker 同时重启
+max_requests = 10000  # 每个 worker 处理 N 个请求后重启（0 表示不限制）
+max_requests_jitter = 1000  # 随机抖动（0~1000），避免所有 worker 同时重启
 
 # ========================
 # 日志配置（容器友好：输出到 stdout/stderr）
